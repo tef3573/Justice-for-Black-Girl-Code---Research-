@@ -1,0 +1,23 @@
+# macOS & Python
+.DS_Store
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+
+# Geospatial & Data Files (keep directory structure via .gitkeep)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.parquet
+*.geoparquet
+*.zip
+
+# Virtual Environment
+.venv/
