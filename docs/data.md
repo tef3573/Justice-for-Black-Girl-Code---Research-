@@ -41,3 +41,19 @@
 ### 2018–2019 Series — CDC WONDER `2010–2020` (Vintage 2020)
 * **Dataset:** Single-Race Population Estimates 2010–2020 (released July 27, 2021; filtered to `2018; 2019`)
 * **Raw Files:** `Single-Race Population Estimates 2010-2020.tsv` (Black Female) and `Single-Race Population Estimates 2010-2020 (1).tsv` (White Female) — 15,715 rows across 3,143 counties each.
+
+## Layer 2: County-Level CDC WONDER Female Homicide Baseline (`#26–#28`)
+* **Dataset:** CDC WONDER `Underlying Cause of Death, 2018-2025, Single Race` (`D158`)
+* **Query Scope:** Pooled `2018–2024`, `Group By: County`, `Sex: Female`, `Five-Year Age Groups: < 1 year through 20-24 years`
+* **ICD-10 Filter:** `U01`, `U02`, `X85-Y09`, `Y87.1`
+* **Options:** `Show Zero Values: True`, `Show Suppressed Values: True`, `TSV`
+* **Raw Local Paths** (gitignored under `data/raw/cdc_wonder/`):
+  * `county_homicide_black_female_0_24_2018_2024.txt` (from `(2).tsv`)
+  * `county_homicide_white_female_0_24_2018_2024.txt` (from `(5).tsv`)
+  * `county_homicide_all_race_female_0_24_2018_2024.txt` (from `(4).tsv`)
+
+| Cohort | Total Counties | Uncensored (`>=10`) | Suppressed (`1-9`) | True Zero (`0`) | Reported Deaths Sum |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Black Female** | 3,142 | 93 (2.96%) | 628 (19.99%) | 2,421 (77.05%) | 2,590 |
+| **White Female** | 3,142 | 57 (1.81%) | 1,113 (35.42%) | 1,972 (62.76%) | 1,200 |
+| **All-Race Female** | 3,142 | 181 (5.76%) | 1,280 (40.74%) | 1,681 (53.50%) | 5,132 |
